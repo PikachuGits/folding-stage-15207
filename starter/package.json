@@ -1,0 +1,21 @@
+{
+  "name": "folding-stage-starter",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18 <23"
+  },
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "tsc && node build.mjs"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.170.0",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}

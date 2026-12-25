@@ -1,0 +1,127 @@
+Node v22.22.3 / npm 10.9.8 / Darwin arm64
+--- starter ---
+
+added 11 packages in 1s
+
+> folding-stage-starter@1.0.0 build
+> tsc && node build.mjs
+
+npm run dev / 200 467
+npm run dev /game.js 200 959917
+npm run dev /style.css 200 5212
+--- solution ---
+
+added 13 packages in 1s
+
+> folding-stage@1.0.0 build
+> tsc && node build.mjs
+
+npm run dev / 200 467
+npm run dev /game.js 200 971245
+npm run dev /style.css 200 5212
+
+> folding-stage@1.0.0 test
+> node tests/rules.mjs && node tests/play.mjs
+
+{"id":"L01","frame":0,"action":"(([i,n])=>(i+n)%4)([2,3]); wrap(2,3); wrap(0,-1); wrap(3,1)","expected":[1,1,3,0],"actual":[1,1,3,0]}
+{"id":"L01b.2","frame":12,"action":"E every 12 ticks","expected":2,"actual":2}
+{"id":"L01b.5","frame":48,"action":"E every 12 ticks","expected":1,"actual":1}
+{"id":"L02","frame":0,"action":"invalid keys","expected":{"mode":"play","frame":0,"elapsed":0,"act":0,"layer":0,"x":-9.48,"y":3,"ground":0,"stars":[],"left":4,"deaths":0},"actual":{"mode":"play","frame":0,"elapsed":0,"act":0,"layer":0,"x":-9.48,"y":3,"ground":0,"stars":[],"left":4,"deaths":0}}
+{"id":"L03","frame":4,"action":"opposed directions","expected":[-9.48,0],"actual":[-9.48,0]}
+{"id":"L04","frame":4,"action":"Q preserves feet","expected":[-9.48,3,3,-1],"actual":[-9.48,3,3,-1]}
+{"id":"L05a","frame":15,"action":"E after 11 ticks","expected":3,"actual":3}
+{"id":"L05b","frame":16,"action":"E after 12 ticks","expected":0,"actual":0}
+{"id":"L06","frame":17,"action":"no snap back from below","expected":[true,-1],"actual":[true,-1]}
+{"id":"L07","frame":13,"action":"pause 120 ticks with input","expected":{"mode":"pause","frame":13,"elapsed":13,"act":0,"layer":0,"x":-9.48,"y":5.171,"ground":-1,"stars":[],"left":4,"deaths":0},"actual":{"mode":"pause","frame":13,"elapsed":13,"act":0,"layer":0,"x":-9.48,"y":5.171,"ground":-1,"stars":[],"left":4,"deaths":0}}
+{"id":"L08","frame":14,"action":"resume","expected":14,"actual":14}
+{"id":"L09","frame":42,"action":"walk off","expected":["fall",3,1],"actual":["fall",3,1]}
+{"id":"L10a","frame":83,"action":"41 ticks into fall","expected":"fall","actual":"fall"}
+{"id":"L10b","frame":84,"action":"42 ticks into fall","expected":["play",-9.48,3,0,0,3],"actual":["play",-9.48,3,0,0,3]}
+{"id":"L11","frame":0,"action":"R","expected":{"mode":"play","frame":0,"elapsed":0,"act":0,"layer":0,"x":-9.48,"y":3,"ground":0,"stars":[],"left":4,"deaths":0},"actual":{"mode":"play","frame":0,"elapsed":0,"act":0,"layer":0,"x":-9.48,"y":3,"ground":0,"stars":[],"left":4,"deaths":0}}
+{"id":"L12-5","frame":5,"action":"jump on unsupported tick 5","expected":true,"actual":true}
+{"id":"L12-6","frame":6,"action":"jump on unsupported tick 6","expected":false,"actual":false}
+{"id":"L13--0.0001","frame":1,"action":"foot edge ±0.0001","expected":0,"actual":0}
+{"id":"L13-0.0001","frame":1,"action":"foot edge ±0.0001","expected":-1,"actual":-1}
+{"id":"L14","frame":2,"action":"exit without stars","expected":["play",true],"actual":["play",true]}
+{"id":"L15","frame":1,"action":"blade impact","expected":["fall","撞上旋刃"],"actual":["fall","撞上旋刃"]}
+{"id":"L16","frame":8,"action":"platform carries rider","expected":true,"actual":true}
+{"id":"L16b","frame":120,"action":"second jump without E misses platform and star","expected":[-1,[1],true],"actual":[-1,[1],true]}
+{"id":"L16c","frame":195,"action":"fall resets act stars","expected":[3,0,0],"actual":[3,0,0]}
+{"id":"L17-1.1","frame":60,"action":"wait 0, D+Space, none, D up@35, sample@60","expected":["play",0,60,1,0,-6.33,4.2,1,4,0],"actual":["play",0,60,1,0,-6.33,4.2,1,4,0]}
+{"id":"L17-1.2","frame":120,"action":"wait 0, D+Space, E@6, D up@35, sample@60","expected":["play",0,120,2,1,-3.18,5.3,2,4,0],"actual":["play",0,120,2,1,-3.18,5.3,2,4,0]}
+{"id":"L17-1.3","frame":180,"action":"wait 0, D+Space, E@6, D up@35, sample@60","expected":["play",0,180,3,2,-0.03,4.35,2,4,0],"actual":["play",0,180,3,2,-0.03,4.35,2,4,0]}
+{"id":"L17-1.4","frame":240,"action":"wait 0, D+Space, E@6, D up@35, sample@60","expected":["play",0,240,4,3,3.12,5.75,3,4,0],"actual":["play",0,240,4,3,3.12,5.75,3,4,0]}
+{"id":"L17-1.5","frame":300,"action":"wait 0, D+Space, E@6, D up@36, sample@60","expected":["play",0,300,5,0,6.36,6.9,3,4,0],"actual":["play",0,300,5,0,6.36,6.9,3,4,0]}
+{"id":"L17-1.6","frame":353,"action":"wait 0, D+Space, E@6, D up@35, sample@60","expected":["clear",0,353,6,1,9.51,6.35,3,4,0],"actual":["clear",0,353,6,1,9.51,6.35,3,4,0]}
+{"id":"L17-2.1","frame":413,"action":"wait 0, D+Space, Q@6, D up@35, sample@60","expected":["play",1,413,1,3,-6.33,4.45,1,4,0],"actual":["play",1,413,1,3,-6.33,4.45,1,4,0]}
+{"id":"L17-2.2","frame":477,"action":"wait 4, D+Space, Q@6, D up@32, sample@60","expected":["play",1,477,2,2,-3.0569,5.9,2,4,0],"actual":["play",1,477,2,2,-3.0569,5.9,2,4,0]}
+{"id":"L17-2.3","frame":549,"action":"wait 12, D+Space, E@6 E@22, D up@31, sample@60","expected":["play",1,549,3,0,-0.0076,4.9,3,4,0],"actual":["play",1,549,3,0,-0.0076,4.9,3,4,0]}
+{"id":"L17-2.4","frame":613,"action":"wait 4, D+Space, E@6, D up@32, sample@60","expected":["play",1,613,4,1,3.2886,6.3,4,4,0],"actual":["play",1,613,4,1,3.2886,6.3,4,4,0]}
+{"id":"L17-2.5","frame":689,"action":"wait 16, D+Space, E@6 E@22, D up@30, sample@60","expected":["play",1,689,5,3,6.3189,5,4,4,0],"actual":["play",1,689,5,3,6.3189,5,4,4,0]}
+{"id":"L17-2.6","frame":731,"action":"wait 0, D+Space, Q@6, D up@35, sample@60","expected":["clear",1,731,6,2,9.4689,6.55,4,4,0],"actual":["clear",1,731,6,2,9.4689,6.55,4,4,0]}
+{"id":"L17-3.1","frame":791,"action":"wait 0, D+Space, E@6 E@22, D up@35, sample@60","expected":["play",2,791,1,2,-6.33,4.65,1,4,0],"actual":["play",2,791,1,2,-6.33,4.65,1,4,0]}
+{"id":"L17-3.2","frame":859,"action":"wait 8, D+Space, E@6, D up@33, sample@60","expected":["play",2,859,2,3,-2.8882,6.15,2,4,0],"actual":["play",2,859,2,3,-2.8882,6.15,2,4,0]}
+{"id":"L17-3.3","frame":919,"action":"wait 0, D+Space, E@6 E@22, D up@32, sample@60","expected":["play",2,919,3,1,0.0173,4.85,3,4,0],"actual":["play",2,919,3,1,0.0173,4.85,3,4,0]}
+{"id":"L17-3.4","frame":1011,"action":"wait 32, D+Space, Q@6, D up@37, sample@60","expected":["play",2,1011,4,0,3.7478,6.55,4,4,0],"actual":["play",2,1011,4,0,3.7478,6.55,4,4,0]}
+{"id":"L17-3.5","frame":1079,"action":"wait 8, D+Space, E@6 E@22, D up@28, sample@60","expected":["play",2,1079,5,2,6.3134,5.35,5,4,0],"actual":["play",2,1079,5,2,6.3134,5.35,5,4,0]}
+{"id":"L17-3.6","frame":1121,"action":"wait 0, D+Space, E@6, D up@35, sample@60","expected":["won",2,1121,6,3,9.4634,7,5,4,0],"actual":["won",2,1121,6,3,9.4634,7,5,4,0]}
+{"id":"L18-1.1","frame":60,"action":"wait 0, D+Space, none, D up@35, sample@60","expected":["play",0,60,1,0,-6.33,4.2,1,4,0],"actual":["play",0,60,1,0,-6.33,4.2,1,4,0]}
+{"id":"L18-1.2","frame":120,"action":"wait 0, D+Space, E@6, D up@35, sample@60","expected":["play",0,120,2,1,-3.18,5.3,2,4,0],"actual":["play",0,120,2,1,-3.18,5.3,2,4,0]}
+{"id":"L18-1.3","frame":180,"action":"wait 0, D+Space, E@6, D up@35, sample@60","expected":["play",0,180,3,2,-0.03,4.35,2,4,0],"actual":["play",0,180,3,2,-0.03,4.35,2,4,0]}
+{"id":"L18-1.4","frame":240,"action":"wait 0, D+Space, E@6, D up@35, sample@60","expected":["play",0,240,4,3,3.12,5.75,3,4,0],"actual":["play",0,240,4,3,3.12,5.75,3,4,0]}
+{"id":"L18-1.5","frame":300,"action":"wait 0, D+Space, E@6, D up@36, sample@60","expected":["play",0,300,5,0,6.36,6.9,3,4,0],"actual":["play",0,300,5,0,6.36,6.9,3,4,0]}
+{"id":"L18-1.6","frame":353,"action":"wait 0, D+Space, E@6, D up@35, sample@60","expected":["clear",0,353,6,1,9.51,6.35,3,4,0],"actual":["clear",0,353,6,1,9.51,6.35,3,4,0]}
+{"id":"L18-2.1","frame":413,"action":"wait 0, D+Space, Q@6, D up@35, sample@60","expected":["play",1,413,1,3,-6.33,4.45,1,4,0],"actual":["play",1,413,1,3,-6.33,4.45,1,4,0]}
+{"id":"L18-2.2","frame":477,"action":"wait 4, D+Space, Q@6, D up@32, sample@60","expected":["play",1,477,2,2,-3.0569,5.9,2,4,0],"actual":["play",1,477,2,2,-3.0569,5.9,2,4,0]}
+{"id":"L18-2.3","frame":549,"action":"wait 12, D+Space, E@6 E@22, D up@31, sample@60","expected":["play",1,549,3,0,-0.0076,4.9,3,4,0],"actual":["play",1,549,3,0,-0.0076,4.9,3,4,0]}
+{"id":"L18-2.4","frame":613,"action":"wait 4, D+Space, E@6, D up@32, sample@60","expected":["play",1,613,4,1,3.2886,6.3,4,4,0],"actual":["play",1,613,4,1,3.2886,6.3,4,4,0]}
+{"id":"L18-2.5","frame":689,"action":"wait 16, D+Space, E@6 E@22, D up@30, sample@60","expected":["play",1,689,5,3,6.3189,5,4,4,0],"actual":["play",1,689,5,3,6.3189,5,4,4,0]}
+{"id":"L18-2.6","frame":731,"action":"wait 0, D+Space, Q@6, D up@35, sample@60","expected":["clear",1,731,6,2,9.4689,6.55,4,4,0],"actual":["clear",1,731,6,2,9.4689,6.55,4,4,0]}
+{"id":"L18-3.1","frame":791,"action":"wait 0, D+Space, E@6 E@22, D up@35, sample@60","expected":["play",2,791,1,2,-6.33,4.65,1,4,0],"actual":["play",2,791,1,2,-6.33,4.65,1,4,0]}
+{"id":"L18-3.2","frame":859,"action":"wait 8, D+Space, E@6, D up@33, sample@60","expected":["play",2,859,2,3,-2.8882,6.15,2,4,0],"actual":["play",2,859,2,3,-2.8882,6.15,2,4,0]}
+{"id":"L18-3.3","frame":919,"action":"wait 0, D+Space, E@6 E@22, D up@32, sample@60","expected":["play",2,919,3,1,0.0173,4.85,3,4,0],"actual":["play",2,919,3,1,0.0173,4.85,3,4,0]}
+{"id":"L18-3.4","frame":1011,"action":"wait 32, D+Space, Q@6, D up@37, sample@60","expected":["play",2,1011,4,0,3.7478,6.55,4,4,0],"actual":["play",2,1011,4,0,3.7478,6.55,4,4,0]}
+{"id":"L18-3.5","frame":1079,"action":"wait 8, D+Space, E@6 E@22, D up@28, sample@60","expected":["play",2,1079,5,2,6.3134,5.35,5,4,0],"actual":["play",2,1079,5,2,6.3134,5.35,5,4,0]}
+{"id":"L18-3.6","frame":1121,"action":"wait 0, D+Space, E@6, D up@35, sample@60","expected":["won",2,1121,6,3,9.4634,7,5,4,0],"actual":["won",2,1121,6,3,9.4634,7,5,4,0]}
+{"id":"L19","frame":1121,"action":"same seed 15207 end state","expected":{"mode":"won","frame":1121,"elapsed":1121,"act":2,"layer":3,"x":9.4634,"y":7,"ground":6,"stars":[1,2,3,4,5],"left":4,"deaths":0},"actual":{"mode":"won","frame":1121,"elapsed":1121,"act":2,"layer":3,"x":9.4634,"y":7,"ground":6,"stars":[1,2,3,4,5],"left":4,"deaths":0}}
+Node v22.22.3 Chromium 160.0.8195.19
+{"id":"B00","frame":"RAF","action":"click start, wait for clock, Esc","expected":"幕间暂停","actual":"幕间暂停"}
+{"id":"B01","frame":0,"action":"Enter","expected":["play",4,0],"actual":["play",4,0]}
+{"id":"B02","frame":9,"action":"paused + 90 ticks","expected":{"mode":"pause","frame":9,"elapsed":9,"act":0,"layer":0,"x":-9.48,"y":4.665,"ground":-1,"stars":[],"left":4,"deaths":0},"actual":{"mode":"pause","frame":9,"elapsed":9,"act":0,"layer":0,"x":-9.48,"y":4.665,"ground":-1,"stars":[],"left":4,"deaths":0}}
+{"id":"B03","frame":10,"action":"Esc resume","expected":10,"actual":10}
+{"id":"B04.1","frame":42,"action":"D for 42 ticks","expected":["fall",3,1],"actual":["fall",3,1]}
+{"id":"B05.1","frame":84,"action":"wait 42 ticks","expected":["play",-9.48,3,0],"actual":["play",-9.48,3,0]}
+{"id":"B04.2","frame":126,"action":"D for 42 ticks","expected":["fall",2,2],"actual":["fall",2,2]}
+{"id":"B05.2","frame":168,"action":"wait 42 ticks","expected":["play",-9.48,3,0],"actual":["play",-9.48,3,0]}
+{"id":"B04.3","frame":210,"action":"D for 42 ticks","expected":["fall",1,3],"actual":["fall",1,3]}
+{"id":"B05.3","frame":252,"action":"wait 42 ticks","expected":["play",-9.48,3,0],"actual":["play",-9.48,3,0]}
+{"id":"B04.4","frame":294,"action":"D for 42 ticks","expected":["fall",0,4],"actual":["fall",0,4]}
+{"id":"B05.4","frame":336,"action":"wait 42 ticks","expected":["lost"],"actual":["lost"]}
+{"id":"B06","frame":0,"action":"retry after loss","expected":{"mode":"play","frame":0,"elapsed":0,"act":0,"layer":0,"x":-9.48,"y":3,"ground":0,"stars":[],"left":4,"deaths":0},"actual":{"mode":"play","frame":0,"elapsed":0,"act":0,"layer":0,"x":-9.48,"y":3,"ground":0,"stars":[],"left":4,"deaths":0}}
+{"id":"B07-1.1","frame":60,"action":"wait 0, D+Space, none, D up@35, sample@60","expected":["play",0,60,1,0,-6.33,4.2,1,4,0],"actual":["play",0,60,1,0,-6.33,4.2,1,4,0]}
+{"id":"B07-1.2","frame":120,"action":"wait 0, D+Space, E@6, D up@35, sample@60","expected":["play",0,120,2,1,-3.18,5.3,2,4,0],"actual":["play",0,120,2,1,-3.18,5.3,2,4,0]}
+{"id":"B07-1.3","frame":180,"action":"wait 0, D+Space, E@6, D up@35, sample@60","expected":["play",0,180,3,2,-0.03,4.35,2,4,0],"actual":["play",0,180,3,2,-0.03,4.35,2,4,0]}
+{"id":"B07-1.4","frame":240,"action":"wait 0, D+Space, E@6, D up@35, sample@60","expected":["play",0,240,4,3,3.12,5.75,3,4,0],"actual":["play",0,240,4,3,3.12,5.75,3,4,0]}
+{"id":"B07-1.5","frame":300,"action":"wait 0, D+Space, E@6, D up@36, sample@60","expected":["play",0,300,5,0,6.36,6.9,3,4,0],"actual":["play",0,300,5,0,6.36,6.9,3,4,0]}
+{"id":"B07-1.6","frame":353,"action":"wait 0, D+Space, E@6, D up@35, sample@60","expected":["clear",0,353,6,1,9.51,6.35,3,4,0],"actual":["clear",0,353,6,1,9.51,6.35,3,4,0]}
+{"id":"B07-2.1","frame":413,"action":"wait 0, D+Space, Q@6, D up@35, sample@60","expected":["play",1,413,1,3,-6.33,4.45,1,4,0],"actual":["play",1,413,1,3,-6.33,4.45,1,4,0]}
+{"id":"B07-2.2","frame":477,"action":"wait 4, D+Space, Q@6, D up@32, sample@60","expected":["play",1,477,2,2,-3.0569,5.9,2,4,0],"actual":["play",1,477,2,2,-3.0569,5.9,2,4,0]}
+{"id":"B07-2.3","frame":549,"action":"wait 12, D+Space, E@6 E@22, D up@31, sample@60","expected":["play",1,549,3,0,-0.0076,4.9,3,4,0],"actual":["play",1,549,3,0,-0.0076,4.9,3,4,0]}
+{"id":"B07-2.4","frame":613,"action":"wait 4, D+Space, E@6, D up@32, sample@60","expected":["play",1,613,4,1,3.2886,6.3,4,4,0],"actual":["play",1,613,4,1,3.2886,6.3,4,4,0]}
+{"id":"B07-2.5","frame":689,"action":"wait 16, D+Space, E@6 E@22, D up@30, sample@60","expected":["play",1,689,5,3,6.3189,5,4,4,0],"actual":["play",1,689,5,3,6.3189,5,4,4,0]}
+{"id":"B07-2.6","frame":731,"action":"wait 0, D+Space, Q@6, D up@35, sample@60","expected":["clear",1,731,6,2,9.4689,6.55,4,4,0],"actual":["clear",1,731,6,2,9.4689,6.55,4,4,0]}
+{"id":"B07-3.1","frame":791,"action":"wait 0, D+Space, E@6 E@22, D up@35, sample@60","expected":["play",2,791,1,2,-6.33,4.65,1,4,0],"actual":["play",2,791,1,2,-6.33,4.65,1,4,0]}
+{"id":"B07-3.2","frame":859,"action":"wait 8, D+Space, E@6, D up@33, sample@60","expected":["play",2,859,2,3,-2.8882,6.15,2,4,0],"actual":["play",2,859,2,3,-2.8882,6.15,2,4,0]}
+{"id":"B07-3.3","frame":919,"action":"wait 0, D+Space, E@6 E@22, D up@32, sample@60","expected":["play",2,919,3,1,0.0173,4.85,3,4,0],"actual":["play",2,919,3,1,0.0173,4.85,3,4,0]}
+{"id":"B07-3.4","frame":1011,"action":"wait 32, D+Space, Q@6, D up@37, sample@60","expected":["play",2,1011,4,0,3.7478,6.55,4,4,0],"actual":["play",2,1011,4,0,3.7478,6.55,4,4,0]}
+{"id":"B07-3.5","frame":1079,"action":"wait 8, D+Space, E@6 E@22, D up@28, sample@60","expected":["play",2,1079,5,2,6.3134,5.35,5,4,0],"actual":["play",2,1079,5,2,6.3134,5.35,5,4,0]}
+{"id":"B07-3.6","frame":1121,"action":"wait 0, D+Space, E@6, D up@35, sample@60","expected":["won",2,1121,6,3,9.4634,7,5,4,0],"actual":["won",2,1121,6,3,9.4634,7,5,4,0]}
+{"id":"B08","frame":1121,"action":"win UI","expected":"星光谢幕","actual":"星光谢幕"}
+{"id":"B09","frame":0,"action":"R after victory","expected":{"mode":"play","frame":0,"elapsed":0,"act":0,"layer":0,"x":-9.48,"y":3,"ground":0,"stars":[],"left":4,"deaths":0},"actual":{"mode":"play","frame":0,"elapsed":0,"act":0,"layer":0,"x":-9.48,"y":3,"ground":0,"stars":[],"left":4,"deaths":0}}
+{"id":"B10","frame":0,"action":"browser errors","expected":[],"actual":[]}
+{"id":"S01","frame":"RAF","action":"starter 1","expected":"月下初演","actual":"月下初演"}
+{"id":"S02","frame":"RAF","action":"starter 2","expected":"风中的吊桥","actual":"风中的吊桥"}
+{"id":"S03","frame":"RAF","action":"starter 3","expected":"逆转终章","actual":"逆转终章"}
+{"id":"S04","frame":60,"action":"file dist Enter + jump","expected":[1,-6.33,4.2,[1]],"actual":[1,-6.33,4.2,[1]]}
+{"id":"S05","frame":60,"action":"starter + offline errors","expected":[],"actual":[]}
+ALL PASS
